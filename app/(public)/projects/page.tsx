@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { projects } from "@/lib/projects"
 import { ProjectArt } from "@/components/illustrations"
+import { Line, Stagger, StaggerItem, TextReveal, TiltCard, Unveil } from "@/components/motion"
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -35,17 +36,16 @@ export default function ProjectsPage() {
         if (!group.length) return null
         return (
           <section key={key} className="mb-20">
-            <h2 className="mb-8 border-t border-hairline pt-6 font-display text-[36px] leading-none">{heading}</h2>
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            <Line />
+            <TextReveal text={heading} className="mb-8 pt-6 font-display text-[36px] leading-none" />
+            <Stagger className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
               {group.map((project) => (
-                <Link
-                  key={project.slug}
-                  href={`/projects/${project.slug}`}
-                  className="at-card group flex flex-col overflow-hidden rounded-[20px] border border-hairline bg-night-3"
-                >
-                  <div className="bg-night-2 px-6 pt-6">
+                <StaggerItem key={project.slug}>
+                <Link href={`/projects/${project.slug}`} className="group block h-full">
+                <TiltCard className="at-card flex h-full flex-col overflow-hidden rounded-[20px] border border-hairline bg-night-3">
+                  <Unveil className="bg-night-2 px-6 pt-6">
                     <ProjectArt slug={project.slug} />
-                  </div>
+                  </Unveil>
                   <div className="flex flex-1 flex-col p-7">
                     <h3 className="flex items-start justify-between gap-3 font-display text-[32px] leading-[1.05]">
                       {shortTitle(project.title)}
@@ -56,9 +56,11 @@ export default function ProjectsPage() {
                       {project.stackLine ?? project.tags.slice(0, 4).join(", ")}
                     </p>
                   </div>
+                </TiltCard>
                 </Link>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           </section>
         )
       })}

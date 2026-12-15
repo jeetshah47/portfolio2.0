@@ -1,3 +1,5 @@
+import { Line, Stagger, StaggerItem, TextReveal } from "@/components/motion"
+
 const roles = [
   {
     when: "Jan 2023 to now",
@@ -19,19 +21,23 @@ const roles = [
 export function ExperienceSection() {
   return (
     <section id="experience" className="at-container pb-24 pt-24 sm:pt-32 lg:pb-28">
-      <h2 className="mb-12 font-display text-[clamp(48px,6vw,76px)] leading-none tracking-[-0.01em] sm:mb-14">Experience</h2>
-      <ol className="border-b border-hairline">
+      <TextReveal
+        text="Experience"
+        className="mb-12 font-display text-[clamp(48px,6vw,76px)] leading-none tracking-[-0.01em] sm:mb-14"
+      />
+      <Stagger as="ol">
         {roles.map((r) => (
-          <li
-            key={r.title}
-            className="grid gap-3 border-t border-hairline py-9 md:grid-cols-[200px_minmax(0,1fr)] md:gap-10 lg:grid-cols-[220px_400px_minmax(0,1fr)]"
-          >
-            <p className="text-[15px] text-champagne">{r.when}</p>
-            <h3 className="font-display text-[32px] leading-[1.1]">{r.title}</h3>
-            <p className="text-[17px] leading-[1.65] text-smoke md:col-start-2 lg:col-start-auto">{r.body}</p>
-          </li>
+          <StaggerItem as="li" key={r.title}>
+            <Line />
+            <div className="grid gap-3 py-9 md:grid-cols-[200px_minmax(0,1fr)] md:gap-10 lg:grid-cols-[220px_400px_minmax(0,1fr)]">
+              <p className="text-[15px] text-champagne">{r.when}</p>
+              <h3 className="font-display text-[32px] leading-[1.1]">{r.title}</h3>
+              <p className="text-[17px] leading-[1.65] text-smoke md:col-start-2 lg:col-start-auto">{r.body}</p>
+            </div>
+          </StaggerItem>
         ))}
-      </ol>
+      </Stagger>
+      <Line />
     </section>
   )
 }

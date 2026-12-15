@@ -6,6 +6,7 @@ import { PostHogProvider } from "@/components/posthog-provider"
 import { PostHogPageview } from "@/components/posthog-pageview"
 import { ThemeProvider } from "@/components/theme-provider"
 import { MotionGuard } from "@/components/motion-guard"
+import { MotionProvider } from "@/components/motion-provider"
 import "./globals.css"
 
 const display = Instrument_Serif({
@@ -118,7 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <PostHogPageview />
               <MotionGuard />
             </Suspense>
-            {children}
+            <MotionProvider>{children}</MotionProvider>
             <Toaster />
           </PostHogProvider>
         </ThemeProvider>

@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react"
 import { GithubIcon } from "@/components/icons"
 import { getProjectBySlug, projects } from "@/lib/projects"
 import { ProjectArt } from "@/components/illustrations"
+import { Line, Magnetic, Reveal, Stagger, StaggerItem, TextReveal, Unveil } from "@/components/motion"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -129,54 +130,62 @@ export default async function ProjectPage({ params }: Props) {
             </dl>
           </div>
 
-          <div className="mt-16 overflow-hidden rounded-[20px] border border-hairline bg-night-2 px-4 py-4 sm:px-16 lg:px-48">
+          <Unveil delay={0.3} className="mt-16 overflow-hidden rounded-[20px] border border-hairline bg-night-2 px-4 py-4 sm:px-16 lg:px-48">
             <ProjectArt slug={project.slug} />
-          </div>
+          </Unveil>
         </div>
       </section>
 
       <section className="at-container grid gap-10 py-24 sm:py-32 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-24">
-        <h2 className="font-display text-[clamp(44px,5vw,64px)] leading-none">What I built</h2>
-        <ul className="grid gap-x-14 md:grid-cols-2">
+        <TextReveal text="What I built" className="font-display text-[clamp(44px,5vw,64px)] leading-none" />
+        <Stagger as="ul" className="grid gap-x-14 md:grid-cols-2">
           {features.map((f, i) => (
-            <li key={i} className="border-t border-hairline py-9">
+            <StaggerItem as="li" key={i} className="py-9">
+              <Line className="-mt-9 mb-9 h-px w-full bg-hairline" />
               {f.title && <h3 className="font-display text-[32px] leading-[1.1]">{f.title}</h3>}
               <p className={f.title ? "mt-4 text-[17px] leading-[1.65] text-smoke" : "text-[17px] leading-[1.65] text-smoke"}>
                 {f.body}
               </p>
-            </li>
+            </StaggerItem>
           ))}
-        </ul>
+        </Stagger>
       </section>
 
       <section className="bg-ivory text-night">
         <div className="at-container grid gap-10 py-24 sm:py-28 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-24">
-          <h2 className="font-display text-[clamp(44px,5vw,64px)] leading-none">
-            {cs?.process?.heading ?? "Want something like this?"}
-          </h2>
-          <div>
+          <TextReveal
+            text={cs?.process?.heading ?? "Want something like this?"}
+            className="font-display text-[clamp(44px,5vw,64px)] leading-none"
+          />
+          <Reveal delay={0.2}>
             <p className="max-w-[720px] text-lg leading-[1.7] text-plum sm:text-xl">
               {cs?.process?.body ??
                 "I'm open to senior full-time roles and freelance contracts. Tell me what you're building and I'll reply within a working day."}
             </p>
-            <a
-              href="/#contact"
-              className="mt-10 inline-flex min-h-[52px] items-center rounded-full bg-night px-7 text-[15px] font-semibold text-ivory transition-colors hover:bg-plum"
-            >
-              Work with me
-            </a>
-          </div>
+            <div className="mt-10">
+              <Magnetic>
+                <a
+                  href="/#contact"
+                  className="inline-flex min-h-[52px] items-center rounded-full bg-night px-7 text-[15px] font-semibold text-ivory transition-colors hover:bg-plum"
+                >
+                  Work with me
+                </a>
+              </Magnetic>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {next && next.slug !== project.slug && (
         <section className="at-container py-24 sm:py-28">
-          <Link href={`/projects/${next.slug}`} className="group block">
-            <p className="mb-4 text-[15px] text-mist">Next project</p>
-            <p className="font-display text-[clamp(44px,6vw,76px)] leading-none transition-colors group-hover:text-champagne">
-              {shortTitle(next.title)}
-            </p>
-          </Link>
+          <Reveal>
+            <Link href={`/projects/${next.slug}`} className="group block">
+              <p className="mb-4 text-[15px] text-mist">Next project</p>
+              <p className="font-display text-[clamp(44px,6vw,76px)] leading-none transition-colors group-hover:text-champagne">
+                {shortTitle(next.title)}
+              </p>
+            </Link>
+          </Reveal>
         </section>
       )}
     </>
