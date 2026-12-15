@@ -11,17 +11,17 @@ const skillGroups = [
   {
     category: "Frontend",
     icon: "◈",
-    skills: ["React.js", "Next.js", "Redux", "Tailwind CSS", "Framer Motion", "HTML", "CSS"],
+    skills: ["React.js", "Next.js", "Vite", "Redux", "Tailwind CSS", "Framer Motion", "React Native (Expo)", "HTML", "CSS"],
   },
   {
     category: "Backend",
     icon: "⚙",
-    skills: ["Go (Gin)", "Node.js", "Nest.js", "REST APIs", "Microservices", "Workers"],
+    skills: ["Go (Gin)", "Node.js", "Nest.js", "Python (FastAPI)", "REST APIs", "Microservices", "Workers"],
   },
   {
     category: "Databases",
     icon: "⬡",
-    skills: ["PostgreSQL", "MySQL", "MongoDB", "GORM", "Prisma", "Firebase"],
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "SQLite", "GORM", "Prisma", "Firebase"],
   },
   {
     category: "Cloud & DevOps",
@@ -31,7 +31,7 @@ const skillGroups = [
   {
     category: "Auth & Security",
     icon: "⚿",
-    skills: ["JWT", "Keycloak", "RBAC", "Rate Limiting", "ClamAV", "CORS"],
+    skills: ["JWT", "Keycloak", "RBAC", "Audit Logging", "Rate Limiting", "ClamAV", "CORS"],
   },
   {
     category: "System Design",
@@ -41,7 +41,7 @@ const skillGroups = [
   {
     category: "AI & Tooling",
     icon: "✦",
-    skills: ["Cursor AI", "OpenAI APIs", "Playwright", "Postman", "Git", "GitHub"],
+    skills: ["Cursor AI", "Claude Code", "OpenAI APIs", "Playwright", "Postman", "Git", "GitHub"],
   },
 ]
 

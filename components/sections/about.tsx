@@ -5,7 +5,7 @@ import Link from "next/link"
 import { MapPin, Briefcase, GraduationCap, Download, Calendar } from "lucide-react"
 
 const stats = [
-  { value: "2.5+", label: "Years Experience" },
+  { value: "4+", label: "Years Experience" },
   { value: "10+", label: "Projects Shipped" },
   { value: "3", label: "Companies" },
   { value: "∞", label: "Coffees Consumed" },
@@ -50,14 +50,15 @@ export function AboutSection() {
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-5">
               I&apos;m a self-taught Full Stack and Platform Engineer from Vadodara, India.
-              With 2.5+ years of professional experience, I specialise in building
+              With 4+ years of professional experience, I specialise in building
               production systems that scale — from pixel-perfect React UIs to concurrent
               Go microservices deployed on AWS.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-8">
               Currently at Vayana Network, I design enterprise-grade platforms handling
               LEI lifecycle management, payment workflows, and organisation management.
-              Outside of work I take on freelance projects and explore agentic AI tooling.
+              I&apos;ve also freelanced since 2024: since May 2026 I&apos;ve been the sole engineer
+              for SSIT Finserv (Equitywala), running their live research subscription platform.
             </p>
 
             <Link

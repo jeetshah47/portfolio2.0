@@ -19,7 +19,7 @@ const firaCode = Fira_Code({
   weight: ["400", "500", "600"],
 })
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.jsdeveloper.cloud"
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jeetshah.dev"
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Jeet Shah",
   },
   description:
-    "Senior Full Stack / Platform Engineer with 2.5+ years experience. Specializing in React, Next.js, Go, Node.js, and AWS cloud-native systems.",
+    "Senior Full Stack / Platform Engineer with 4+ years experience. Specializing in React, Next.js, Go, Node.js, and AWS cloud-native systems.",
   keywords: [
     "Jeet Shah",
     "Full Stack Engineer",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Jeet Shah – Senior Full Stack & Platform Engineer",
-    description: "React, Next.js, Go, Node.js, AWS. 2.5+ years building scalable production systems.",
+    description: "React, Next.js, Go, Node.js, AWS. 4+ years building scalable production systems.",
     images: ["/og.png"],
   },
   robots: {
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
-  alternates: { canonical: siteUrl },
+  alternates: { canonical: "/" },
   icons: {
     icon: [
       { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },

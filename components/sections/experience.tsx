@@ -19,6 +19,21 @@ const experience = [
     current: true,
   },
   {
+    role: "Freelance Full Stack Engineer",
+    company: "Self-employed · SSIT Finserv (Equitywala)",
+    period: "2024 – Present",
+    type: "Contract",
+    description: [
+      "Freelancing alongside full-time work since 2024.",
+      "Since May 2026, sole engineer for SSIT Finserv (Equitywala), a SEBI-registered research analyst, on a monthly IT management retainer for their research subscription web app and company website.",
+      "Built subscription billing across Razorpay, Paytm, and PayU, SEBI compliance flows (KYC, consent, e-signed agreements, DigiLocker), RBAC, and an audit trail.",
+      "Automated operations with an email worker, renewal reminders, and Zoom webinar sync, and led a full redesign of the customer app in Nov 2026.",
+      "Gather requirements directly with the client's operations and compliance team and ship in short release cycles.",
+    ],
+    tags: ["Node.js", "React", "Vite", "AWS", "Razorpay", "PayU"],
+    current: true,
+  },
+  {
     role: "Full Stack Developer",
     company: "RoundTechSquare",
     period: "May 2022 – Aug 2022",

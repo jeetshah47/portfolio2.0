@@ -8,6 +8,7 @@ import { projects } from "@/lib/projects"
 export const metadata: Metadata = {
   title: "Projects",
   description: "A collection of production systems, client work, and personal projects built by Jeet Shah.",
+  alternates: { canonical: "/projects" },
 }
 
 export default function ProjectsPage() {

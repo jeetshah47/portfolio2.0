@@ -78,7 +78,7 @@ export function HeroSection() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="text-muted-foreground max-w-xl mx-auto mb-8 leading-relaxed text-base"
         >
-          I build scalable web platforms and cloud-native systems. 2.5+ years
+          I build scalable web platforms and cloud-native systems. 4+ years
           delivering production-ready applications from React UIs to concurrent
           Go microservices on AWS.
         </motion.p>
