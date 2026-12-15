@@ -1,16 +1,25 @@
 import type { Metadata } from "next"
-import { Outfit, Fira_Code } from "next/font/google"
+import { Bricolage_Grotesque, Instrument_Sans, Fira_Code } from "next/font/google"
 import { Suspense } from "react"
 import { Toaster } from "@/components/ui/sonner"
 import { PostHogProvider } from "@/components/posthog-provider"
 import { PostHogPageview } from "@/components/posthog-pageview"
 import { ThemeProvider } from "@/components/theme-provider"
+import { MotionGuard } from "@/components/motion-guard"
 import "./globals.css"
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const display = Bricolage_Grotesque({
+  variable: "--font-display-face",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["500", "700", "800"],
+  display: "swap",
+})
+
+const body = Instrument_Sans({
+  variable: "--font-body",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 })
 
 const firaCode = Fira_Code({
@@ -95,7 +104,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${firaCode.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${body.variable} ${firaCode.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -107,6 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <PostHogProvider>
             <Suspense>
               <PostHogPageview />
+              <MotionGuard />
             </Suspense>
             {children}
             <Toaster />

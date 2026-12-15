@@ -1,174 +1,54 @@
-"use client"
-
-import Link from "next/link"
-import { motion } from "framer-motion"
-import { ArrowDown } from "lucide-react"
-import { GithubIcon, LinkedinIcon } from "@/components/icons"
-import { CalButton } from "@/components/cal-button"
-import { DottedGlowBackground } from "@/components/ui/dotted-glow-background"
-
-const badges = ["Go", "React", "Next.js", "Node.js", "AWS", "TypeScript"]
-const aiTools = ["Cursor", "Claude", "GitHub Copilot", "OpenAI API", "v0"]
+import { SystemMap } from "@/components/illustrations"
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center px-6 pt-16 overflow-hidden">
-
-      {/* Animated dotted glow background */}
-      <DottedGlowBackground
-        gap={28}
-        radius={1.5}
-        color="rgba(168, 85, 247, 0.15)"
-        darkColor="rgba(168, 85, 247, 0.25)"
-        glowColor="rgba(168, 85, 247, 0.7)"
-        darkGlowColor="rgba(168, 85, 247, 0.9)"
-        opacity={0.7}
-        backgroundOpacity={0}
-        speedMin={0.3}
-        speedMax={0.9}
-        speedScale={1}
-      />
-
-      {/* Radial glow */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="w-[600px] h-[600px] rounded-full bg-primary/5 blur-[120px]" />
+    <section
+      id="top"
+      className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-12 px-5 pb-24 pt-10 sm:px-8 sm:pt-14"
+    >
+      <div className="js-rise min-w-0 flex-[1_1_440px]">
+        <p className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-line bg-white px-3.5 py-2 text-sm font-medium text-[#3A4256]">
+          <span className="js-pulse size-2 rounded-full bg-go" />
+          Open to senior roles and freelance contracts
+        </p>
+        <h1 className="mb-6 font-display text-[clamp(44px,6.4vw,84px)] font-extrabold leading-[0.98] tracking-[-0.035em] text-ink">
+          I build the systems behind the screen.
+        </h1>
+        <p className="mb-9 max-w-[34em] text-[19px] leading-[1.55] text-body">
+          I&apos;m Jeet Shah, a full stack and platform engineer in Vadodara. For 4+ years I&apos;ve
+          shipped React front ends and concurrent Go services on AWS, from LEI registries to
+          subscription billing that has to be right every time.
+        </p>
+        <div className="flex flex-wrap gap-3.5">
+          <a
+            href="#work"
+            className="inline-flex min-h-[52px] items-center rounded-full bg-cobalt px-7 text-base font-semibold text-white transition-colors hover:bg-cobalt-deep"
+          >
+            See my work
+          </a>
+          <a
+            href="/doc/Jeet_Shah_Senior_Full_Stack_ATS_Resume.pdf"
+            download
+            className="inline-flex min-h-[52px] items-center gap-2.5 rounded-full border-[1.5px] border-ink px-6 text-base font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
+          >
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16" />
+            </svg>
+            Download resume
+          </a>
+        </div>
       </div>
 
-      {/* Top glow line */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-32 bg-gradient-to-b from-primary/60 to-transparent" />
-
-      <div className="relative z-10 max-w-4xl mx-auto text-center">
-
-        {/* Status badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-mono tracking-widest uppercase mb-8"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-          Available for work
-        </motion.div>
-
-        {/* Name */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-6xl md:text-8xl font-bold tracking-tight mb-4 text-foreground"
-        >
-          Jeet Shah
-        </motion.h1>
-
-        {/* Title */}
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-lg md:text-2xl text-muted-foreground font-medium mb-6"
-        >
-          Senior Full Stack &{" "}
-          <span className="text-primary">Platform Engineer</span>
-        </motion.h2>
-
-        {/* Description */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-muted-foreground max-w-xl mx-auto mb-8 leading-relaxed text-base"
-        >
-          I build scalable web platforms and cloud-native systems. 4+ years
-          delivering production-ready applications from React UIs to concurrent
-          Go microservices on AWS.
-        </motion.p>
-
-        {/* Tech badges */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="flex flex-wrap items-center justify-center gap-2 mb-4"
-        >
-          {badges.map((badge) => (
-            <span
-              key={badge}
-              className="px-3 py-1 text-xs font-mono rounded-md border border-border bg-card text-muted-foreground"
-            >
-              {badge}
-            </span>
-          ))}
-        </motion.div>
-
-        {/* AI-assisted tags */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="flex flex-wrap items-center justify-center gap-2 mb-10"
-        >
-          <span className="text-xs font-mono text-muted-foreground/50 mr-1">✦ AI-assisted</span>
-          {aiTools.map((tool) => (
-            <span
-              key={tool}
-              className="px-3 py-1 text-xs font-mono rounded-md border border-primary/20 bg-primary/5 text-primary/70"
-            >
-              {tool}
-            </span>
-          ))}
-        </motion.div>
-
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="flex flex-wrap items-center justify-center gap-3"
-        >
-          <Link
-            href="#projects"
-            className="px-6 py-2.5 rounded-md bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90 transition-all hover:shadow-[0_0_20px_oklch(0.76_0.14_197/0.3)]"
-          >
-            View My Work
-          </Link>
-          <Link
-            href="#contact"
-            className="px-6 py-2.5 rounded-md border border-border bg-card text-foreground font-medium text-sm hover:border-primary/40 hover:bg-primary/5 transition-all"
-          >
-            Get In Touch
-          </Link>
-          <CalButton className="inline-flex items-center gap-2 px-6 py-2.5 rounded-md border border-primary/30 bg-primary/5 text-primary font-medium text-sm hover:bg-primary/10 hover:border-primary/50 transition-all" />
-          <Link
-            href="https://github.com/jeetshah47"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2.5 rounded-md border border-border bg-card text-muted-foreground hover:text-foreground hover:border-primary/40 transition-all"
-          >
-            <GithubIcon size={17} />
-          </Link>
-          <Link
-            href="https://www.linkedin.com/in/jeetworks4/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2.5 rounded-md border border-border bg-card text-muted-foreground hover:text-foreground hover:border-primary/40 transition-all"
-          >
-            <LinkedinIcon size={17} />
-          </Link>
-        </motion.div>
-      </div>
-
-      {/* Scroll cue */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 1.2 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+      <figure
+        className="js-rise m-0 min-w-0 flex-[1_1_480px] rounded-[28px] border border-line bg-white p-6"
+        style={{ animationDelay: "0.15s" }}
       >
-        <span className="text-xs font-mono text-muted-foreground tracking-widest uppercase">Scroll</span>
-        <Link href="#about" className="text-muted-foreground hover:text-primary transition-colors animate-bounce">
-          <ArrowDown size={16} />
-        </Link>
-      </motion.div>
+        <SystemMap />
+        <figcaption className="mt-3.5 text-sm text-quiet">
+          The shape of most things I build: a clean UI on top, and Go workers doing the dull,
+          critical jobs underneath.
+        </figcaption>
+      </figure>
     </section>
   )
 }

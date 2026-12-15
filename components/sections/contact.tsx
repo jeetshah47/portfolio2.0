@@ -1,144 +1,101 @@
 "use client"
 
-import { useActionState } from "react"
-import { motion } from "framer-motion"
-import { toast } from "sonner"
-import { useEffect } from "react"
-import { submitContact } from "@/actions/contact"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
-import { Mail, MapPin, Send } from "lucide-react"
-import { GithubIcon, LinkedinIcon } from "@/components/icons"
-import { CalButton } from "@/components/cal-button"
+import { useActionState, useEffect, useRef } from "react"
 import Link from "next/link"
+import { toast } from "sonner"
+import { Send } from "lucide-react"
+import { submitContact } from "@/actions/contact"
+import { CalButton } from "@/components/cal-button"
+import { Reveal } from "@/components/reveal"
 
 const initialState: { success: boolean; error?: string } = { success: false }
 
 const links = [
-  { icon: Mail, label: "Email", value: "jeetshahajwa@gmail.com", href: "mailto:jeetshahajwa@gmail.com" },
-  { icon: LinkedinIcon, label: "LinkedIn", value: "linkedin.com/in/jeetworks4", href: "https://www.linkedin.com/in/jeetworks4/" },
-  { icon: GithubIcon, label: "GitHub", value: "github.com/jeetshah47", href: "https://github.com/jeetshah47" },
-  { icon: MapPin, label: "Location", value: "Vadodara, Gujarat, India", href: null },
+  { label: "jeetshahajwa@gmail.com", href: "mailto:jeetshahajwa@gmail.com" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/jeetworks4/" },
+  { label: "GitHub", href: "https://github.com/jeetshah47" },
 ]
+
+const field =
+  "w-full rounded-[14px] border-[1.5px] border-[#3A4562] bg-ink px-4 text-white placeholder:text-[#7D879E] transition-colors focus:border-marigold focus:outline-none"
 
 export function ContactSection() {
   const [state, action, pending] = useActionState(submitContact, initialState)
+  const formRef = useRef<HTMLFormElement>(null)
 
   useEffect(() => {
-    if (state.success) toast.success("Message sent! I'll get back to you soon.")
-    else if (state.error) toast.error(state.error)
+    if (state.success) {
+      toast.success("Message sent. I'll get back to you within a day.")
+      formRef.current?.reset()
+    } else if (state.error) {
+      toast.error(state.error)
+    }
   }, [state])
 
   return (
-    <section id="contact" className="py-28 px-6 relative">
-      <div className="absolute inset-0 flex items-end justify-center pointer-events-none">
-        <div className="w-[500px] h-[300px] rounded-full bg-primary/5 blur-[100px] mb-0" />
-      </div>
+    <section id="contact" className="bg-ink text-white">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap gap-14 px-5 py-24 sm:px-8 sm:py-28">
+        <Reveal className="min-w-0 flex-[1_1_420px]">
+          <h2 className="mb-5 font-display text-[clamp(40px,5vw,68px)] font-extrabold leading-none tracking-[-0.035em]">
+            Have something that has to work?
+          </h2>
+          <p className="mb-8 text-lg leading-[1.6] text-[#CBD2E2]">
+            I&apos;m open to senior full-time roles and freelance contracts. I usually reply within a day.
+          </p>
+          <div className="flex flex-col gap-3 text-[17px]">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                target={l.href.startsWith("http") ? "_blank" : undefined}
+                rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                className="w-fit text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-marigold"
+              >
+                {l.label}
+              </Link>
+            ))}
+            <p className="text-mist">Vadodara, Gujarat, India</p>
+          </div>
+          <CalButton className="mt-9 inline-flex min-h-12 items-center gap-2 rounded-full border-[1.5px] border-white/40 px-6 font-semibold text-white transition-colors hover:border-marigold hover:text-marigold" />
+        </Reveal>
 
-      <div className="max-w-6xl mx-auto relative">
-
-        {/* Section label */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="flex items-center gap-3 mb-12"
-        >
-          <span className="text-xs font-mono text-primary tracking-widest uppercase">05 / Contact</span>
-          <div className="flex-1 h-px bg-border" />
-        </motion.div>
-
-        <div className="grid lg:grid-cols-2 gap-16">
-
-          {/* Left */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Let&apos;s Work Together</h2>
-            <p className="text-muted-foreground leading-relaxed mb-6">
-              Open to senior engineering roles, freelance projects, and interesting
-              collaborations. I typically respond within 24 hours.
+        <Reveal className="min-w-0 flex-[1_1_420px]" delay={0.1}>
+          <form ref={formRef} action={action} className="flex flex-col gap-4 rounded-[28px] bg-ink-2 p-6 sm:p-8">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="flex flex-col gap-2 text-sm font-semibold">
+                Your name
+                <input name="name" required autoComplete="name" className={`${field} min-h-12 font-normal`} />
+              </label>
+              <label className="flex flex-col gap-2 text-sm font-semibold">
+                Email
+                <input name="email" type="email" required autoComplete="email" className={`${field} min-h-12 font-normal`} />
+              </label>
+            </div>
+            <label className="flex flex-col gap-2 text-sm font-semibold">
+              <span>Subject <span className="font-normal text-mist">(optional)</span></span>
+              <input
+                name="subject"
+                placeholder="A role, a contract, a project"
+                className={`${field} min-h-12 font-normal`}
+              />
+            </label>
+            <label className="flex flex-col gap-2 text-sm font-semibold">
+              What are you building?
+              <textarea name="message" rows={5} required className={`${field} resize-y py-3 font-normal`} />
+            </label>
+            <button
+              type="submit"
+              disabled={pending}
+              className="mt-1 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-marigold text-base font-bold text-ink transition-[filter,transform] hover:brightness-105 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <Send size={16} aria-hidden="true" />
+              {pending ? "Sending…" : "Send message"}
+            </button>
+            <p aria-live="polite" className="text-sm text-mist">
+              {state.success ? "Thanks, your message is on its way." : ""}
             </p>
-
-            <CalButton className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-primary/30 bg-primary/5 text-primary font-medium text-sm hover:bg-primary/10 hover:border-primary/50 transition-all mb-10" />
-
-            <div className="space-y-4">
-              {links.map(({ icon: Icon, label, value, href }) => (
-                <div key={label} className="flex items-center gap-4 group">
-                  <div className="p-2.5 rounded-lg border border-border bg-card text-muted-foreground group-hover:border-primary/40 group-hover:text-primary transition-all">
-                    <Icon size={16} />
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground mb-0.5">{label}</p>
-                    {href ? (
-                      <Link
-                        href={href}
-                        target={href.startsWith("http") ? "_blank" : undefined}
-                        className="text-sm font-medium hover:text-primary transition-colors"
-                      >
-                        {value}
-                      </Link>
-                    ) : (
-                      <p className="text-sm font-medium">{value}</p>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Right — form */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            <div className="p-6 rounded-xl border border-border bg-card">
-              <form action={action} className="space-y-4">
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <Label htmlFor="name" className="text-xs text-muted-foreground">Name *</Label>
-                    <Input id="name" name="name" placeholder="Your name" required
-                      className="bg-background border-border focus:border-primary/50 transition-colors" />
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label htmlFor="email" className="text-xs text-muted-foreground">Email *</Label>
-                    <Input id="email" name="email" type="email" placeholder="you@example.com" required
-                      className="bg-background border-border focus:border-primary/50 transition-colors" />
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <Label htmlFor="subject" className="text-xs text-muted-foreground">Subject</Label>
-                  <Input id="subject" name="subject" placeholder="Project idea, job opportunity…"
-                    className="bg-background border-border focus:border-primary/50 transition-colors" />
-                </div>
-
-                <div className="space-y-1.5">
-                  <Label htmlFor="message" className="text-xs text-muted-foreground">Message *</Label>
-                  <Textarea id="message" name="message" rows={5} required
-                    placeholder="Tell me about your project or opportunity…"
-                    className="bg-background border-border focus:border-primary/50 transition-colors resize-none" />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={pending}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-md bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90 hover:shadow-[0_0_20px_oklch(0.76_0.14_197/0.3)] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <Send size={14} />
-                  {pending ? "Sending…" : "Send Message"}
-                </button>
-              </form>
-            </div>
-          </motion.div>
-        </div>
+          </form>
+        </Reveal>
       </div>
     </section>
   )

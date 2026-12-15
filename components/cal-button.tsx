@@ -10,8 +10,8 @@ export function CalButton({ className }: { className?: string }) {
   useEffect(() => {
     getCalApi({ namespace: CAL_USERNAME }).then((cal) => {
       cal("ui", {
-        theme: "dark",
-        styles: { branding: { brandColor: "#a855f7" } },
+        theme: "light",
+        styles: { branding: { brandColor: "#2448E8" } },
         hideEventTypeDetails: false,
         layout: "month_view",
       })
