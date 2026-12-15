@@ -3,21 +3,20 @@
 import { useActionState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { toast } from "sonner"
-import { Send } from "lucide-react"
 import { submitContact } from "@/actions/contact"
 import { CalButton } from "@/components/cal-button"
-import { Reveal } from "@/components/reveal"
+import { Ring } from "@/components/sections/ring"
 
 const initialState: { success: boolean; error?: string } = { success: false }
 
 const links = [
-  { label: "jeetshahajwa@gmail.com", href: "mailto:jeetshahajwa@gmail.com" },
+  { label: "Email", href: "mailto:jeetshahajwa@gmail.com" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/jeetworks4/" },
   { label: "GitHub", href: "https://github.com/jeetshah47" },
 ]
 
 const field =
-  "w-full rounded-[14px] border-[1.5px] border-[#3A4562] bg-ink px-4 text-white placeholder:text-[#7D879E] transition-colors focus:border-marigold focus:outline-none"
+  "w-full border-0 border-b border-ivory/25 bg-transparent px-0 text-[17px] text-ivory placeholder:text-mist transition-colors focus:border-champagne focus:outline-none focus-visible:outline-none"
 
 export function ContactSection() {
   const [state, action, pending] = useActionState(submitContact, initialState)
@@ -25,7 +24,7 @@ export function ContactSection() {
 
   useEffect(() => {
     if (state.success) {
-      toast.success("Message sent. I'll get back to you within a day.")
+      toast.success("Message sent. I'll get back to you within a working day.")
       formRef.current?.reset()
     } else if (state.error) {
       toast.error(state.error)
@@ -33,69 +32,73 @@ export function ContactSection() {
   }, [state])
 
   return (
-    <section id="contact" className="bg-ink text-white">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap gap-14 px-5 py-24 sm:px-8 sm:py-28">
-        <Reveal className="min-w-0 flex-[1_1_420px]">
-          <h2 className="mb-5 font-display text-[clamp(40px,5vw,68px)] font-extrabold leading-none tracking-[-0.035em]">
-            Have something that has to work?
+    <section id="contact" className="relative overflow-hidden border-t border-hairline bg-night-2">
+      <Ring className="at-ring pointer-events-none absolute -right-36 top-28 hidden size-[560px] lg:block" />
+      <div className="at-container relative grid gap-16 py-24 sm:py-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:gap-24">
+        <div>
+          <h2 className="font-display text-[clamp(52px,7vw,88px)] leading-[0.98] tracking-[-0.02em]">
+            Have something that has to work? Let&apos;s talk.
           </h2>
-          <p className="mb-8 text-lg leading-[1.6] text-[#CBD2E2]">
-            I&apos;m open to senior full-time roles and freelance contracts. I usually reply within a day.
+          <p className="mt-8 max-w-[480px] text-lg leading-[1.6] text-smoke">
+            Open to senior roles and freelance contracts. I reply within a working day.
           </p>
-          <div className="flex flex-col gap-3 text-[17px]">
-            {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                target={l.href.startsWith("http") ? "_blank" : undefined}
-                rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="w-fit text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-marigold"
-              >
-                {l.label}
-              </Link>
-            ))}
-            <p className="text-mist">Vadodara, Gujarat, India</p>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <CalButton className="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-ivory/30 px-7 text-[15px] text-ivory transition-colors hover:border-champagne hover:text-champagne" />
+            <a
+              href="/doc/Jeet_Shah_Senior_Full_Stack_ATS_Resume.pdf"
+              download
+              className="inline-flex min-h-[52px] items-center rounded-full border border-ivory/30 px-7 text-[15px] text-ivory transition-colors hover:border-champagne hover:text-champagne"
+            >
+              Download résumé
+            </a>
           </div>
-          <CalButton className="mt-9 inline-flex min-h-12 items-center gap-2 rounded-full border-[1.5px] border-white/40 px-6 font-semibold text-white transition-colors hover:border-marigold hover:text-marigold" />
-        </Reveal>
+          <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-[15px]">
+            {links.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  target={l.href.startsWith("http") ? "_blank" : undefined}
+                  rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className="text-champagne underline decoration-champagne/40 underline-offset-[6px] transition-colors hover:decoration-champagne"
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+            <li className="text-mist">Vadodara, Gujarat, India</li>
+          </ul>
+        </div>
 
-        <Reveal className="min-w-0 flex-[1_1_420px]" delay={0.1}>
-          <form ref={formRef} action={action} className="flex flex-col gap-4 rounded-[28px] bg-ink-2 p-6 sm:p-8">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="flex flex-col gap-2 text-sm font-semibold">
-                Your name
-                <input name="name" required autoComplete="name" className={`${field} min-h-12 font-normal`} />
-              </label>
-              <label className="flex flex-col gap-2 text-sm font-semibold">
-                Email
-                <input name="email" type="email" required autoComplete="email" className={`${field} min-h-12 font-normal`} />
-              </label>
-            </div>
-            <label className="flex flex-col gap-2 text-sm font-semibold">
-              <span>Subject <span className="font-normal text-mist">(optional)</span></span>
-              <input
-                name="subject"
-                placeholder="A role, a contract, a project"
-                className={`${field} min-h-12 font-normal`}
-              />
-            </label>
-            <label className="flex flex-col gap-2 text-sm font-semibold">
-              What are you building?
-              <textarea name="message" rows={5} required className={`${field} resize-y py-3 font-normal`} />
-            </label>
+        <form ref={formRef} action={action} className="flex flex-col gap-6 lg:pt-3">
+          <label className="flex flex-col text-sm text-mist">
+            Your name
+            <input name="name" required autoComplete="name" className={`${field} h-14`} />
+          </label>
+          <label className="flex flex-col text-sm text-mist">
+            Email
+            <input name="email" type="email" required autoComplete="email" className={`${field} h-14`} />
+          </label>
+          <label className="flex flex-col text-sm text-mist">
+            Subject (optional)
+            <input name="subject" placeholder="A role, a contract, a project" className={`${field} h-14`} />
+          </label>
+          <label className="flex flex-col text-sm text-mist">
+            What are you building?
+            <textarea name="message" rows={4} required className={`${field} resize-y py-4`} />
+          </label>
+          <div className="mt-3 flex flex-wrap items-center gap-5">
             <button
               type="submit"
               disabled={pending}
-              className="mt-1 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-marigold text-base font-bold text-ink transition-[filter,transform] hover:brightness-105 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-[52px] items-center rounded-full bg-champagne px-8 text-[15px] font-semibold text-night transition-colors hover:bg-champagne-hi disabled:cursor-not-allowed disabled:opacity-60"
             >
-              <Send size={16} aria-hidden="true" />
               {pending ? "Sending…" : "Send message"}
             </button>
-            <p aria-live="polite" className="text-sm text-mist">
+            <p aria-live="polite" className="text-sm text-smoke">
               {state.success ? "Thanks, your message is on its way." : ""}
             </p>
-          </form>
-        </Reveal>
+          </div>
+        </form>
       </div>
     </section>
   )

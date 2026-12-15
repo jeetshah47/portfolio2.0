@@ -1,6 +1,3 @@
-import { Reveal } from "@/components/reveal"
-import { cn } from "@/lib/utils"
-
 const roles = [
   {
     when: "Jan 2023 to now",
@@ -10,42 +7,29 @@ const roles = [
   {
     when: "2024 to now",
     title: "Freelance full stack engineer",
-    body: "Since May 2026, sole engineer for SSIT Finserv (Equitywala) on a monthly retainer: billing across three gateways, SEBI compliance flows, audit trail and a full app redesign.",
+    body: "Since May 2026, sole engineer for SSIT Finserv (Equitywala) on a monthly retainer: billing across three gateways, SEBI compliance flows, an audit trail and a full app redesign.",
   },
   {
     when: "2020 to 2022",
     title: "Earlier",
     body: "MERN developer at RoundTechSquare, cloud lead at Google Developer Student Club, and a B.IT from Navrachana University in 2023.",
-    earlier: true,
   },
 ]
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="mx-auto max-w-[1200px] px-5 pb-12 pt-24 sm:px-8">
-      <Reveal>
-        <h2 className="mb-10 font-display text-[clamp(36px,4.4vw,56px)] font-extrabold tracking-[-0.03em]">
-          Where I&apos;ve worked
-        </h2>
-      </Reveal>
-      <ol className="flex flex-col gap-4">
-        {roles.map((r, i) => (
-          <Reveal as="li" key={r.title} delay={i * 0.06}>
-            <div
-              className={cn(
-                "flex flex-wrap gap-x-10 gap-y-3 rounded-3xl border-[1.5px] p-7",
-                r.earlier ? "border-dashed border-line" : "border-line bg-white"
-              )}
-            >
-              <p className={cn("flex-[0_0_180px] font-semibold", r.earlier ? "text-quiet" : "text-cobalt")}>
-                {r.when}
-              </p>
-              <div className="min-w-0 flex-[1_1_420px]">
-                <h3 className="mb-1.5 text-[21px] font-semibold">{r.title}</h3>
-                <p className="leading-[1.6] text-body">{r.body}</p>
-              </div>
-            </div>
-          </Reveal>
+    <section id="experience" className="at-container pb-24 pt-24 sm:pt-32 lg:pb-28">
+      <h2 className="mb-12 font-display text-[clamp(48px,6vw,76px)] leading-none tracking-[-0.01em] sm:mb-14">Experience</h2>
+      <ol className="border-b border-hairline">
+        {roles.map((r) => (
+          <li
+            key={r.title}
+            className="grid gap-3 border-t border-hairline py-9 md:grid-cols-[200px_minmax(0,1fr)] md:gap-10 lg:grid-cols-[220px_400px_minmax(0,1fr)]"
+          >
+            <p className="text-[15px] text-champagne">{r.when}</p>
+            <h3 className="font-display text-[32px] leading-[1.1]">{r.title}</h3>
+            <p className="text-[17px] leading-[1.65] text-smoke md:col-start-2 lg:col-start-auto">{r.body}</p>
+          </li>
         ))}
       </ol>
     </section>

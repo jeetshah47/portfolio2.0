@@ -2,11 +2,10 @@ import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { getProjectBySlug, type Project } from "@/lib/projects"
 import { EquitywalaArt, ProjectArt } from "@/components/illustrations"
-import { Reveal } from "@/components/reveal"
 
 const gridSlugs = [
-  { slug: "phoenix-lei-portal", name: "Phoenix, LEI portal" },
-  { slug: "meeko-go", name: "Meeko.go, org management" },
+  { slug: "phoenix-lei-portal", name: "Phoenix LEI portal" },
+  { slug: "meeko-go", name: "Meeko.go" },
   { slug: "supplierscout", name: "SupplierScout" },
   { slug: "pitstop", name: "Pitstop" },
 ]
@@ -15,6 +14,12 @@ const alsoSlugs = [
   { slug: "crm-hub", name: "CRM Hub" },
   { slug: "artificium", name: "Artificium" },
   { slug: "heckto", name: "Heckto" },
+]
+
+const featurePoints = [
+  "Billing across Razorpay, Paytm and PayU",
+  "KYC, e-signed agreements and DigiLocker checks",
+  "A full customer app redesign in Nov 2026",
 ]
 
 function pick(list: { slug: string; name: string }[]) {
@@ -32,90 +37,80 @@ export function ProjectsSection() {
   const also = pick(alsoSlugs)
 
   return (
-    <section id="work" className="mx-auto max-w-[1200px] px-5 pb-12 pt-24 sm:px-8 sm:pt-28">
-      <Reveal>
-        <h2 className="mb-3 font-display text-[clamp(36px,4.4vw,56px)] font-extrabold tracking-[-0.03em]">
-          Selected work
-        </h2>
-        <p className="mb-12 max-w-[40em] text-lg leading-[1.55] text-body">
-          Live platforms I own, services I designed at Vayana, and tools I built for clients.
+    <section id="work" className="at-container py-24 sm:py-32 lg:py-36">
+      <div className="mb-14 flex flex-wrap items-end justify-between gap-6 sm:mb-16">
+        <h2 className="font-display text-[clamp(48px,6vw,76px)] leading-none tracking-[-0.01em]">Selected work</h2>
+        <p className="max-w-[420px] text-[17px] leading-[1.6] text-smoke">
+          Products that take payments, check identities and keep an audit trail. Each one is still running.
         </p>
-      </Reveal>
-
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] gap-6">
-        {feature && (
-          <Reveal className="col-span-full">
-            <Link
-              href={`/projects/${feature.slug}`}
-              className="js-card group flex flex-wrap gap-8 rounded-[28px] border-2 border-cobalt bg-cobalt p-7 text-white sm:p-9"
-            >
-              <div className="min-w-0 flex-[1_1_360px]">
-                <p className="mb-3 text-[15px] text-cobalt-soft">{feature.org}</p>
-                <h3 className="mb-3.5 font-display text-[clamp(30px,3.4vw,40px)] font-extrabold leading-tight tracking-[-0.02em]">
-                  SSIT Finserv, Equitywala
-                </h3>
-                <p className="mb-6 text-[17px] leading-[1.55] text-[#EEF2FF]">{feature.blurb}</p>
-                <ul className="mb-6 flex flex-wrap gap-2 text-[13px] font-semibold">
-                  {["Node.js", "React with Vite", "AWS", "Razorpay, Paytm, PayU"].map((t) => (
-                    <li key={t} className="rounded-full bg-white/15 px-3 py-1.5">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <span className="inline-flex items-center gap-1.5 font-semibold">
-                  Read the case study
-                  <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </span>
-              </div>
-              <EquitywalaArt className="h-auto min-w-0 max-w-[420px] flex-[1_1_280px] self-center" />
-            </Link>
-          </Reveal>
-        )}
-
-        {grid.map(({ project, name }, i) => {
-          return (
-            <Reveal key={project.slug} delay={(i % 2) * 0.08} className="h-full">
-              <Link
-                href={`/projects/${project.slug}`}
-                className="js-card flex h-full flex-col gap-4 rounded-3xl border-[1.5px] border-line bg-white p-7 text-ink"
-              >
-                <ProjectArt slug={project.slug} />
-                <p className="text-sm text-quiet">{project.org}</p>
-                <h3 className="font-display text-[26px] font-extrabold leading-tight">{name}</h3>
-                <p className="text-base leading-[1.55] text-body">{project.blurb ?? project.tagline}</p>
-                <p className="mt-auto pt-1 text-sm font-semibold text-cobalt">{project.stackLine}</p>
-              </Link>
-            </Reveal>
-          )
-        })}
       </div>
 
-      <Reveal>
-        <h3 className="mb-2 mt-16 font-display text-2xl font-bold">Also built</h3>
-        <ul className="border-t-[1.5px] border-line">
-          {also.map(({ project, name }) => (
-            <li key={project.slug}>
-              <Link
-                href={`/projects/${project.slug}`}
-                className="group flex flex-wrap justify-between gap-x-6 gap-y-2 border-b-[1.5px] border-line py-5 text-ink transition-colors hover:text-cobalt"
-              >
-                <span className="text-lg font-semibold">{name}</span>
-                <span className="flex-[1_1_280px] text-body">{project.blurb}</span>
-                <span className="inline-flex items-center gap-1 text-quiet">
-                  {project.stackLine}
-                  <ArrowUpRight size={16} className="opacity-0 transition-opacity group-hover:opacity-100" />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      {feature && (
         <Link
-          href="/projects"
-          className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-cobalt hover:text-cobalt-deep"
+          href={`/projects/${feature.slug}`}
+          className="at-card group grid overflow-hidden rounded-[20px] border border-hairline bg-night-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] xl:grid-cols-[minmax(0,1fr)_640px]"
         >
-          See all projects <ArrowUpRight size={18} />
+          <div className="flex flex-col justify-between gap-10 p-8 sm:p-12 xl:p-14">
+            <div>
+              <p className="mb-4 text-[15px] text-champagne">{feature.org}</p>
+              <h3 className="font-display text-[clamp(40px,4.4vw,60px)] leading-[1.02]">Equitywala research platform</h3>
+              <p className="mt-6 text-lg leading-[1.65] text-smoke">{feature.blurb}</p>
+            </div>
+            <div>
+              <ul className="text-base text-smoke">
+                {featurePoints.map((p) => (
+                  <li key={p} className="border-t border-hairline py-3.5 last:border-b">
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              <span className="mt-8 inline-flex items-center gap-1.5 text-[15px] font-medium text-champagne">
+                Read the case study <ArrowUpRight size={17} className="at-arrow" aria-hidden="true" />
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center border-t border-hairline bg-night-2 lg:border-l lg:border-t-0">
+            <EquitywalaArt />
+          </div>
         </Link>
-      </Reveal>
+      )}
+
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
+        {grid.map(({ project, name }) => (
+          <Link
+            key={project.slug}
+            href={`/projects/${project.slug}`}
+            className="at-card group flex flex-col overflow-hidden rounded-[20px] border border-hairline bg-night-3"
+          >
+            <div className="bg-night-2 px-7 pt-7">
+              <ProjectArt slug={project.slug} />
+            </div>
+            <div className="flex flex-1 flex-col p-8 sm:p-9">
+              <p className="mb-2.5 text-sm text-mist">{project.org}</p>
+              <h3 className="flex items-start justify-between gap-3 font-display text-[40px] leading-[1.05]">
+                {name}
+                <ArrowUpRight size={22} className="at-arrow mt-2 shrink-0 text-champagne" aria-hidden="true" />
+              </h3>
+              <p className="mt-3.5 text-base leading-[1.6] text-smoke">{project.blurb ?? project.tagline}</p>
+              <p className="mt-auto pt-5 text-sm text-champagne">{project.stackLine}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
+
+      <div className="mt-16 grid gap-8 border-t border-hairline pt-8 md:grid-cols-[200px_repeat(3,minmax(0,1fr))] lg:mt-20">
+        <h3 className="font-display text-[30px] leading-none">Also built</h3>
+        {also.map(({ project, name }) => (
+          <Link key={project.slug} href={`/projects/${project.slug}`} className="group text-base leading-[1.55]">
+            <span className="block font-medium text-ivory transition-colors group-hover:text-champagne">{name}</span>
+            <span className="text-mist">{project.blurb}</span>
+          </Link>
+        ))}
+      </div>
+
+      <Link href="/projects" className="mt-12 inline-flex items-center gap-1.5 text-[15px] font-medium text-champagne">
+        See all projects <ArrowUpRight size={17} aria-hidden="true" />
+      </Link>
     </section>
   )
 }

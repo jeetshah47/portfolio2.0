@@ -10,8 +10,8 @@ export function CalButton({ className }: { className?: string }) {
   useEffect(() => {
     getCalApi({ namespace: CAL_USERNAME }).then((cal) => {
       cal("ui", {
-        theme: "light",
-        styles: { branding: { brandColor: "#2448E8" } },
+        theme: "dark",
+        styles: { branding: { brandColor: "#CBB08A" } },
         hideEventTypeDetails: false,
         layout: "month_view",
       })
@@ -26,7 +26,7 @@ export function CalButton({ className }: { className?: string }) {
       className={className}
     >
       <CalendarDays size={15} />
-      Book a Call
+      Book a call
     </button>
   )
 }

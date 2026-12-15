@@ -7,9 +7,8 @@ import { Menu, X } from "lucide-react"
 
 const links = [
   { href: "/#work", label: "Work" },
+  { href: "/#approach", label: "Approach" },
   { href: "/#experience", label: "Experience" },
-  { href: "/#stack", label: "Stack" },
-  { href: "/#contact", label: "Contact" },
 ]
 
 export function Navbar() {
@@ -26,41 +25,34 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 border-b",
-        scrolled || menuOpen
-          ? "bg-porcelain/85 backdrop-blur-xl border-line"
-          : "bg-porcelain border-transparent"
+        "sticky top-0 z-50 border-b transition-[background-color,border-color] duration-300",
+        scrolled || menuOpen ? "border-hairline bg-night/80 backdrop-blur-xl" : "border-transparent bg-transparent"
       )}
     >
-      <nav aria-label="Main" className="mx-auto flex h-[76px] max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8">
-        <Link
-          href="/"
-          className="font-display text-[22px] font-extrabold tracking-[-0.02em] text-ink"
-          onClick={() => setMenuOpen(false)}
-        >
-          jeetshah<span className="text-cobalt">.dev</span>
+      <nav aria-label="Main" className="at-container flex h-[84px] items-center justify-between gap-4">
+        <Link href="/" className="font-display text-[26px] leading-none text-ivory" onClick={() => setMenuOpen(false)}>
+          Jeet Shah
         </Link>
 
-        <ul className="hidden items-center gap-7 text-[15px] font-medium md:flex">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a href={l.href} className="relative text-ink transition-colors hover:text-cobalt after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-cobalt after:transition-transform after:duration-300 hover:after:scale-x-100">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 md:gap-10">
+          <ul className="hidden items-center gap-10 text-[15px] text-smoke md:flex">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="transition-colors hover:text-champagne">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
           <a
             href="/#contact"
-            className="hidden min-h-11 items-center rounded-full bg-ink px-5 text-[15px] font-semibold text-white transition-colors hover:bg-cobalt sm:inline-flex"
+            className="hidden min-h-11 items-center rounded-full border border-ivory/30 px-5 text-[15px] text-ivory transition-colors hover:border-champagne hover:text-champagne sm:inline-flex"
           >
-            Hire me
+            Contact
           </a>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full text-ink md:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full text-ivory md:hidden"
             onClick={() => setMenuOpen((o) => !o)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -72,27 +64,20 @@ export function Navbar() {
       </nav>
 
       {menuOpen && (
-        <div id="mobile-menu" className="border-t border-line bg-porcelain px-5 pb-6 pt-2 md:hidden">
+        <div id="mobile-menu" className="border-t border-hairline px-5 pb-6 pt-2 md:hidden">
           <ul className="flex flex-col">
-            {links.map((l) => (
+            {[...links, { href: "/#contact", label: "Contact" }].map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
                   onClick={() => setMenuOpen(false)}
-                  className="block border-b border-line py-4 font-display text-2xl font-bold text-ink"
+                  className="block border-b border-hairline py-4 font-display text-3xl text-ivory"
                 >
                   {l.label}
                 </a>
               </li>
             ))}
           </ul>
-          <a
-            href="/#contact"
-            onClick={() => setMenuOpen(false)}
-            className="mt-5 inline-flex min-h-12 items-center rounded-full bg-ink px-6 font-semibold text-white"
-          >
-            Hire me
-          </a>
         </div>
       )}
     </header>

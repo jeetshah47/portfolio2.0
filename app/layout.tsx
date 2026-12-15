@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Bricolage_Grotesque, Instrument_Sans, Fira_Code } from "next/font/google"
+import { Instrument_Serif, Geist, Fira_Code } from "next/font/google"
 import { Suspense } from "react"
 import { Toaster } from "@/components/ui/sonner"
 import { PostHogProvider } from "@/components/posthog-provider"
@@ -8,17 +8,17 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { MotionGuard } from "@/components/motion-guard"
 import "./globals.css"
 
-const display = Bricolage_Grotesque({
+const display = Instrument_Serif({
   variable: "--font-display-face",
   subsets: ["latin"],
-  weight: ["500", "700", "800"],
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
 })
 
-const body = Instrument_Sans({
+const body = Geist({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 })
 

@@ -1,312 +1,150 @@
-/* Hand-drawn SVG illustrations for the redesign. All decorative art is aria-hidden;
-   the hero system map carries a text label. When the visitor prefers reduced motion,
-   MotionGuard pauses every SVG animation and .js-motion hides the moving dots. */
+/**
+ * Line drawings in champagne for each project, drawn for the Night atelier theme.
+ * They are decorative, so every SVG is hidden from screen readers.
+ */
 
-const FONT_BODY = "var(--font-body), Instrument Sans, sans-serif"
-const FONT_DISPLAY = "var(--font-display-face), Bricolage Grotesque, sans-serif"
+const gold = "#CBB08A"
+const soft = "rgba(203,176,138,0.3)"
 
-export function SystemMap() {
-  const paths = [
-    { id: "sm-p1", d: "M140 210 H210" },
-    { id: "sm-p2", d: "M300 210 C330 210 330 110 360 110" },
-    { id: "sm-p3", d: "M300 210 C330 210 330 180 360 180" },
-    { id: "sm-p4", d: "M300 210 C330 210 330 245 360 245" },
-    { id: "sm-p5", d: "M300 210 C330 210 330 312 360 312" },
-    { id: "sm-p6", d: "M440 110 C460 110 460 80 480 80" },
-    { id: "sm-p7", d: "M440 245 C460 245 460 210 480 210" },
-    { id: "sm-p8", d: "M440 312 C460 312 460 340 480 340" },
-  ]
-  const dots: { path: string; r: number; dur: string; begin: string }[] = [
-    { path: "sm-p1", r: 5, dur: "1.6s", begin: "0s" },
-    { path: "sm-p1", r: 5, dur: "1.6s", begin: "0.8s" },
-    { path: "sm-p2", r: 4, dur: "2.2s", begin: "0.3s" },
-    { path: "sm-p3", r: 4, dur: "1.9s", begin: "0.9s" },
-    { path: "sm-p4", r: 4, dur: "2s", begin: "0.5s" },
-    { path: "sm-p5", r: 4, dur: "2.4s", begin: "1.2s" },
-    { path: "sm-p6", r: 4, dur: "1.8s", begin: "0.6s" },
-    { path: "sm-p7", r: 4, dur: "1.7s", begin: "1.1s" },
-    { path: "sm-p8", r: 4, dur: "2.1s", begin: "0.2s" },
-  ]
-  const workers = [
-    { y: 92, label: "renewals" },
-    { y: 162, label: "payments" },
-    { y: 227, label: "emails" },
-    { y: 294, label: "reports" },
-  ]
-  const stores = [
-    { y: 62, label: "Postgres" },
-    { y: 192, label: "Razorpay" },
-    { y: 322, label: "S3" },
-  ]
+type ArtProps = { className?: string }
 
+function Svg({ viewBox, className, children }: { viewBox: string; className?: string; children: React.ReactNode }) {
   return (
-    <svg
-      role="img"
-      aria-label="Illustration: requests flowing from a React app through a Go API and a pool of workers to Postgres, payment gateways and S3"
-      viewBox="0 0 560 420"
-      className="block h-auto w-full"
-    >
-      <g fill="none" stroke="#C9D0DB" strokeWidth={2}>
-        {paths.map((p) => (
-          <path key={p.id} id={p.id} d={p.d} />
-        ))}
-      </g>
-
-      <rect x={20} y={160} width={120} height={100} rx={18} fill="#EEF1F4" stroke="#141A2B" strokeWidth={2} />
-      <rect x={34} y={176} width={92} height={10} rx={5} fill="#C9D0DB" />
-      <rect x={34} y={194} width={60} height={10} rx={5} fill="#C9D0DB" />
-      <rect x={34} y={220} width={92} height={24} rx={12} fill="#2448E8" />
-      <text x={80} y={285} textAnchor="middle" fontFamily={FONT_BODY} fontSize={14} fontWeight={600} fill="#141A2B">
-        React app
-      </text>
-
-      <circle cx={255} cy={210} r={45} fill="#2448E8" />
-      <circle cx={255} cy={210} r={56} fill="none" stroke="#2448E8" strokeOpacity={0.25} strokeWidth={2} className="js-dash" />
-      <text x={255} y={206} textAnchor="middle" fontFamily={FONT_DISPLAY} fontSize={20} fontWeight={800} fill="#FFFFFF">
-        Go
-      </text>
-      <text x={255} y={226} textAnchor="middle" fontFamily={FONT_BODY} fontSize={12} fill="#DCE3FF">
-        API
-      </text>
-
-      <text x={400} y={70} textAnchor="middle" fontFamily={FONT_BODY} fontSize={12} fill="#5B6478">
-        worker pool
-      </text>
-      <g fontFamily={FONT_BODY} fontSize={12} fontWeight={600} fill="#141A2B">
-        {workers.map((w) => (
-          <g key={w.label}>
-            <rect x={360} y={w.y} width={80} height={36} rx={10} fill="#FFFFFF" stroke="#141A2B" strokeWidth={1.5} />
-            <text x={400} y={w.y + 22} textAnchor="middle">
-              {w.label}
-            </text>
-          </g>
-        ))}
-        {stores.map((s) => (
-          <g key={s.label}>
-            <rect x={480} y={s.y} width={70} height={36} rx={18} fill="#FFF3DD" stroke="#F2A93B" strokeWidth={1.5} />
-            <text x={515} y={s.y + 22} textAnchor="middle">
-              {s.label}
-            </text>
-          </g>
-        ))}
-      </g>
-
-      <g fill="#F2A93B" className="js-motion">
-        {dots.map((d, i) => (
-          <circle key={i} r={d.r}>
-            <animateMotion dur={d.dur} begin={d.begin} repeatCount="indefinite">
-              <mpath href={`#${d.path}`} />
-            </animateMotion>
-          </circle>
-        ))}
-      </g>
-    </svg>
-  )
-}
-
-export function EquitywalaArt({ className }: { className?: string }) {
-  const bars = [
-    { x: 40, y: 130, h: 40 },
-    { x: 74, y: 112, h: 58 },
-    { x: 108, y: 120, h: 50 },
-    { x: 142, y: 96, h: 74 },
-    { x: 176, y: 84, h: 86 },
-  ]
-  return (
-    <svg aria-hidden="true" viewBox="0 0 320 200" className={className}>
-      <rect x={10} y={10} width={300} height={180} rx={18} fill="#1A36BF" />
-      <rect x={30} y={30} width={120} height={12} rx={6} fill="#DCE3FF" />
-      <rect x={30} y={52} width={80} height={8} rx={4} fill="#7E93F2" />
-      <g fill="#F2A93B">
-        {bars.map((b, i) => (
-          <rect key={i} x={b.x} y={b.y} width={22} height={b.h} rx={4}>
-            <animate
-              attributeName="height"
-              values={`${b.h};${b.h - 12};${b.h}`}
-              dur={`${2.4 + i * 0.3}s`}
-              repeatCount="indefinite"
-            />
-            <animate
-              attributeName="y"
-              values={`${b.y};${b.y + 12};${b.y}`}
-              dur={`${2.4 + i * 0.3}s`}
-              repeatCount="indefinite"
-            />
-          </rect>
-        ))}
-      </g>
-      <rect x={216} y={30} width={76} height={140} rx={12} fill="#FFFFFF" />
-      <rect x={228} y={44} width={52} height={8} rx={4} fill="#C9D0DB" />
-      <rect x={228} y={62} width={40} height={8} rx={4} fill="#C9D0DB" />
-      <circle cx={254} cy={112} r={20} fill="none" stroke="#1F9D55" strokeWidth={5} />
-      <path d="M245 112l6 6 12-12" fill="none" stroke="#1F9D55" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
-      <rect x={228} y={146} width={52} height={12} rx={6} fill="#2448E8" />
-    </svg>
-  )
-}
-
-function Frame({ children }: { children: React.ReactNode }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 300 120" className="block h-auto w-full">
-      <rect width={300} height={120} rx={16} fill="#EEF1F4" />
+    <svg viewBox={viewBox} aria-hidden="true" className={className ?? "block h-auto w-full"} fill="none" strokeLinecap="round">
       {children}
     </svg>
   )
 }
 
-export function PhoenixArt() {
+export function EquitywalaArt({ className }: ArtProps) {
   return (
-    <Frame>
-      <g>
-        <circle cx={70} cy={60} r={34} fill="none" stroke="#2448E8" strokeWidth={3} />
-        <path
-          d="M36 60h68M70 26c-14 18-14 50 0 68M70 26c14 18 14 50 0 68"
-          fill="none"
-          stroke="#2448E8"
-          strokeWidth={2}
-        />
-      </g>
-      <circle r={4} fill="#F2A93B" className="js-motion">
-        <animateMotion dur="5s" repeatCount="indefinite" path="M70 26 a34 34 0 1 1 -0.1 0" />
-      </circle>
-      <rect x={130} y={36} width={140} height={18} rx={9} fill="#141A2B" />
-      <text x={200} y={49} textAnchor="middle" fontFamily={FONT_BODY} fontSize={11} fontWeight={600} fill="#FFFFFF">
-        LEI 335800XXXXXXXXXXXX
-      </text>
-      <rect x={130} y={66} width={90} height={12} rx={6} fill="#C9D0DB" />
-      <rect x={130} y={86} width={56} height={12} rx={6} fill="#DCE3FF" />
-    </Frame>
+    <Svg viewBox="0 0 640 460" className={className}>
+      <rect x="40" y="40" width="560" height="380" rx="14" stroke={soft} />
+      <line x1="40" y1="84" x2="600" y2="84" stroke={soft} />
+      <circle cx="66" cy="62" r="4" fill={gold} />
+      <circle cx="82" cy="62" r="4" stroke={soft} />
+      <circle cx="98" cy="62" r="4" stroke={soft} />
+      <path
+        d="M72 300 C130 290 160 240 210 248 S300 190 350 200 S450 130 520 120 L568 110 L568 360 L72 360 Z"
+        fill="rgba(203,176,138,0.08)"
+      />
+      <path
+        className="at-draw"
+        d="M72 300 C130 290 160 240 210 248 S300 190 350 200 S450 130 520 120 L568 110"
+        stroke={gold}
+        strokeWidth="1.5"
+      />
+      <line x1="72" y1="360" x2="568" y2="360" stroke={soft} />
+      <circle cx="520" cy="120" r="5" fill={gold} />
+      <rect x="72" y="112" width="150" height="56" rx="8" stroke={soft} />
+      <rect x="236" y="112" width="150" height="56" rx="8" stroke={soft} />
+      <line x1="88" y1="132" x2="160" y2="132" stroke={gold} strokeWidth="1.5" />
+      <line x1="88" y1="150" x2="190" y2="150" stroke={soft} />
+      <line x1="252" y1="132" x2="310" y2="132" stroke={gold} strokeWidth="1.5" />
+      <line x1="252" y1="150" x2="350" y2="150" stroke={soft} />
+      <line x1="72" y1="390" x2="300" y2="390" stroke={soft} />
+    </Svg>
   )
 }
 
-export function MeekoArt() {
+export function PhoenixArt({ className }: ArtProps) {
   return (
-    <Frame>
-      <g fill="none" stroke="#141A2B" strokeWidth={2}>
-        <path d="M150 38v16M150 54H80v14M150 54h70v14M80 82v8M60 90h40M220 82v8M200 90h40" />
-      </g>
-      <rect x={120} y={16} width={60} height={22} rx={11} fill="#2448E8" />
-      <rect x={50} y={68} width={60} height={16} rx={8} fill="#FFFFFF" stroke="#141A2B" strokeWidth={1.5} />
-      <rect x={190} y={68} width={60} height={16} rx={8} fill="#FFFFFF" stroke="#141A2B" strokeWidth={1.5} />
-      <g fill="#F2A93B">
-        {[60, 100, 200, 240].map((cx, i) => (
-          <circle key={cx} cx={cx} cy={98} r={6}>
-            <animate
-              attributeName="r"
-              values="6;7.5;6"
-              dur="2.4s"
-              begin={`${i * 0.4}s`}
-              repeatCount="indefinite"
-            />
-          </circle>
-        ))}
-      </g>
-    </Frame>
+    <Svg viewBox="0 0 600 300" className={className}>
+      <circle cx="300" cy="150" r="110" stroke={soft} />
+      <ellipse cx="300" cy="150" rx="46" ry="110" stroke={soft} />
+      <ellipse cx="300" cy="150" rx="88" ry="110" stroke={soft} />
+      <path d="M190 150 H410 M204 100 H396 M204 200 H396" stroke={soft} />
+      <path d="M110 230 C180 120 420 120 490 70" stroke={gold} strokeWidth="1.5" />
+      <circle cx="110" cy="230" r="5" fill={gold} />
+      <circle cx="490" cy="70" r="5" fill={gold} />
+    </Svg>
   )
 }
 
-export function ScoutArt() {
-  const rows = [
-    { y: 26, name: "Supplier A", score: 92, color: "#1F9D55" },
-    { y: 52, name: "Supplier B", score: 71, color: "#B26A00" },
-    { y: 78, name: "Supplier C", score: 48, color: "#5B6478" },
+export function MeekoArt({ className }: ArtProps) {
+  return (
+    <Svg viewBox="0 0 600 300" className={className}>
+      <circle cx="300" cy="150" r="26" stroke={gold} strokeWidth="1.5" />
+      {[
+        [160, 80, 16],
+        [160, 220, 16],
+        [440, 80, 16],
+        [440, 220, 16],
+        [300, 40, 12],
+      ].map(([cx, cy, r]) => (
+        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} stroke={soft} />
+      ))}
+      <path d="M176 86 L276 140 M176 214 L276 160 M424 86 L324 140 M424 214 L324 160 M300 52 L300 124" stroke={soft} />
+      <circle cx="300" cy="150" r="5" fill={gold} />
+    </Svg>
+  )
+}
+
+export function ScoutArt({ className }: ArtProps) {
+  const bars = [
+    [100, 150, 100],
+    [170, 110, 140],
+    [310, 130, 120],
+    [380, 170, 80],
+    [450, 196, 54],
   ]
   return (
-    <Frame>
-      <circle cx={80} cy={60} r={40} fill="none" stroke="#C9D0DB" strokeWidth={2} />
-      <circle cx={80} cy={60} r={24} fill="none" stroke="#C9D0DB" strokeWidth={2} />
-      <path d="M80 60 L112 36" stroke="#2448E8" strokeWidth={3} strokeLinecap="round">
-        <animateTransform
-          attributeName="transform"
-          type="rotate"
-          from="0 80 60"
-          to="360 80 60"
-          dur="4s"
-          repeatCount="indefinite"
-        />
-      </path>
-      <g fill="#F2A93B">
-        <circle cx={104} cy={44} r={5} />
-        <circle cx={62} cy={40} r={4} />
-        <circle cx={94} cy={84} r={4} />
-      </g>
-      <g fontFamily={FONT_BODY} fontSize={11} fontWeight={600}>
-        {rows.map((r) => (
-          <g key={r.name}>
-            <rect x={146} y={r.y} width={124} height={20} rx={10} fill="#FFFFFF" />
-            <text x={156} y={r.y + 14} fill="#141A2B">
-              {r.name}
-            </text>
-            <text x={262} y={r.y + 14} textAnchor="end" fill={r.color}>
-              {r.score}
-            </text>
-          </g>
-        ))}
-      </g>
-    </Frame>
+    <Svg viewBox="0 0 600 300" className={className}>
+      <line x1="80" y1="250" x2="520" y2="250" stroke={soft} />
+      {bars.map(([x, y, h]) => (
+        <rect key={x} x={x} y={y} width="44" height={h} rx="4" stroke={soft} />
+      ))}
+      <rect x="240" y="60" width="44" height="190" rx="4" fill="rgba(203,176,138,0.2)" stroke={gold} strokeWidth="1.5" />
+      <text x="262" y="48" textAnchor="middle" fill={gold} fontSize="16" fontFamily="var(--font-body), sans-serif">
+        94
+      </text>
+    </Svg>
   )
 }
 
-export function PitstopArt() {
+export function PitstopArt({ className }: ArtProps) {
   return (
-    <Frame>
-      <rect x={112} y={10} width={76} height={100} rx={14} fill="#141A2B" />
-      <rect x={120} y={22} width={60} height={78} rx={6} fill="#FFFFFF" />
-      <rect x={128} y={32} width={30} height={6} rx={3} fill="#C9D0DB" />
-      <g>
-        <animateTransform
-          attributeName="transform"
-          type="translate"
-          values="-4 0;4 0;-4 0"
-          dur="3s"
-          repeatCount="indefinite"
-        />
-        <path d="M130 70h40l-4-10h-32z" fill="#2448E8" />
-        <circle cx={138} cy={72} r={5} fill="#141A2B" />
-        <circle cx={162} cy={72} r={5} fill="#141A2B" />
-      </g>
-      <rect x={128} y={84} width={44} height={10} rx={5} fill="#F2A93B" />
-      <g fill="none" stroke="#C9D0DB" strokeWidth={2} strokeLinecap="round">
-        <path d="M60 60h30M56 74h26M210 60h30M218 74h26" />
-      </g>
-    </Frame>
+    <Svg viewBox="0 0 600 300" className={className}>
+      <rect x="230" y="24" width="140" height="252" rx="22" stroke={soft} />
+      <line x1="280" y1="42" x2="320" y2="42" stroke={soft} />
+      <rect x="248" y="70" width="104" height="60" rx="8" stroke={gold} strokeWidth="1.5" />
+      <path d="M248 150 H352 M248 170 H330 M248 190 H340" stroke={soft} />
+      <rect x="248" y="222" width="104" height="30" rx="15" fill={gold} />
+      <circle cx="140" cy="150" r="40" stroke={soft} />
+      <circle cx="460" cy="150" r="40" stroke={soft} />
+      <circle cx="140" cy="150" r="4" fill={gold} />
+      <circle cx="460" cy="150" r="4" fill={gold} />
+    </Svg>
   )
 }
 
-export function CodeArt() {
+export function CodeArt({ className }: ArtProps) {
   return (
-    <Frame>
-      <rect x={60} y={16} width={180} height={88} rx={12} fill="#FFFFFF" stroke="#141A2B" strokeWidth={1.5} />
-      <g fill="#C9D0DB">
-        <circle cx={76} cy={30} r={4} />
-        <circle cx={90} cy={30} r={4} />
-        <circle cx={104} cy={30} r={4} />
-      </g>
-      <rect x={76} y={48} width={70} height={8} rx={4} fill="#2448E8" />
-      <rect x={154} y={48} width={50} height={8} rx={4} fill="#C9D0DB" />
-      <rect x={92} y={64} width={90} height={8} rx={4} fill="#C9D0DB" />
-      <rect x={92} y={80} width={46} height={8} rx={4} fill="#F2A93B" />
-      <rect x={144} y={80} width={8} height={8} rx={2} fill="#141A2B">
-        <animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite" />
-      </rect>
-    </Frame>
+    <Svg viewBox="0 0 600 300" className={className}>
+      <rect x="120" y="40" width="360" height="220" rx="14" stroke={soft} />
+      <line x1="120" y1="80" x2="480" y2="80" stroke={soft} />
+      <circle cx="144" cy="60" r="4" fill={gold} />
+      <path d="M160 120 L190 140 L160 160" stroke={gold} strokeWidth="1.5" />
+      <path d="M210 160 H290" stroke={gold} strokeWidth="1.5" />
+      <path d="M160 200 H400 M160 228 H330" stroke={soft} />
+    </Svg>
   )
 }
 
-/** The illustration for a project card, with a generic code window as fallback. */
-export function ProjectArt({ slug }: { slug: string }) {
+/** The drawing for a project card, with a code window as the fallback. */
+export function ProjectArt({ slug, className }: { slug: string; className?: string }) {
   switch (slug) {
     case "phoenix-lei-portal":
-      return <PhoenixArt />
+      return <PhoenixArt className={className} />
     case "meeko-go":
-      return <MeekoArt />
+      return <MeekoArt className={className} />
     case "supplierscout":
-      return <ScoutArt />
+      return <ScoutArt className={className} />
     case "pitstop":
-      return <PitstopArt />
+      return <PitstopArt className={className} />
     case "ssit-equitywala":
-      return <EquitywalaArt className="block h-auto w-full" />
+      return <EquitywalaArt className={className} />
     default:
-      return <CodeArt />
+      return <CodeArt className={className} />
   }
 }

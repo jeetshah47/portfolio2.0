@@ -31,50 +31,49 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
 
-  /* Brand palette */
-  --color-porcelain: #eef1f4;
-  --color-ink: #141a2b;
-  --color-ink-2: #1f2740;
-  --color-cobalt: #2448e8;
-  --color-cobalt-deep: #1530b0;
-  --color-cobalt-soft: #dce3ff;
-  --color-marigold: #f2a93b;
-  --color-amber-soft: #fff3dd;
-  --color-body: #4a5368;
-  --color-quiet: #5b6478;
-  --color-line: #c9d0db;
-  --color-mist: #b7c0d4;
-  --color-go: #1f9d55;
+  /* Brand palette: Night atelier */
+  --color-night: #0f0e12;
+  --color-night-2: #141218;
+  --color-night-3: #17151b;
+  --color-champagne: #cbb08a;
+  --color-champagne-hi: #dcc4a0;
+  --color-bronze: #a88b5e;
+  --color-ivory: #efeae2;
+  --color-smoke: #b7b1bc;
+  --color-mist: #8b8794;
+  --color-plum: #4a4650;
+  --color-hairline: rgb(239 234 226 / 0.12);
 }
 
-/* One light theme, matching the redesign */
-:root {
-  --background: #eef1f4;
-  --foreground: #141a2b;
+/* One dark theme: Night atelier */
+:root,
+.dark {
+  --background: #0f0e12;
+  --foreground: #efeae2;
 
-  --card: #ffffff;
-  --card-foreground: #141a2b;
+  --card: #17151b;
+  --card-foreground: #efeae2;
 
-  --popover: #ffffff;
-  --popover-foreground: #141a2b;
+  --popover: #17151b;
+  --popover-foreground: #efeae2;
 
-  --primary: #2448e8;
-  --primary-foreground: #ffffff;
+  --primary: #cbb08a;
+  --primary-foreground: #0f0e12;
 
-  --secondary: #dce3ff;
-  --secondary-foreground: #141a2b;
+  --secondary: #231f27;
+  --secondary-foreground: #efeae2;
 
-  --muted: #e4e8ee;
-  --muted-foreground: #5b6478;
+  --muted: #1d1a21;
+  --muted-foreground: #8b8794;
 
-  --accent: #e4e8ee;
-  --accent-foreground: #141a2b;
+  --accent: #231f27;
+  --accent-foreground: #efeae2;
 
-  --destructive: oklch(0.58 0.22 27);
+  --destructive: oklch(0.62 0.2 27);
 
-  --border: #c9d0db;
-  --input: #c9d0db;
-  --ring: #f2a93b;
+  --border: rgb(239 234 226 / 0.12);
+  --input: rgb(239 234 226 / 0.22);
+  --ring: #cbb08a;
 
   --radius: 0.75rem;
 }
@@ -94,20 +93,20 @@
   }
 
   ::selection {
-    background: #f2a93b55;
+    background: #cbb08a55;
   }
 
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
   textarea:focus-visible {
-    outline: 3px solid #f2a93b;
+    outline: 2px solid #cbb08a;
     outline-offset: 3px;
   }
 }
 
-/* ── Motion ── */
-@keyframes js-rise {
+/* ── Motion: one load sequence in the hero, quiet hovers elsewhere ── */
+@keyframes at-rise {
   from {
     opacity: 0;
     transform: translateY(18px);
@@ -118,64 +117,102 @@
   }
 }
 
-@keyframes js-pulse {
+@keyframes at-breathe {
   0%,
   100% {
-    opacity: 0.35;
+    transform: scale(1);
+    opacity: 0.9;
   }
   50% {
+    transform: scale(1.06);
     opacity: 1;
   }
 }
 
-@keyframes js-dash {
+@keyframes at-spin {
   to {
-    stroke-dashoffset: -24;
+    transform: rotate(360deg);
   }
 }
 
-.js-rise {
-  animation: js-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+@keyframes at-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-.js-pulse {
-  animation: js-pulse 2.4s ease-in-out infinite;
+.at-rise {
+  animation: at-rise 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) both;
 }
 
-.js-dash {
-  stroke-dasharray: 6 6;
-  animation: js-dash 1.2s linear infinite;
+.at-glow {
+  background: radial-gradient(circle at 40% 40%, rgb(203 176 138 / 0.22), rgb(203 176 138 / 0) 62%);
+  animation: at-breathe 9s ease-in-out infinite;
 }
 
-.js-card {
+.at-ring {
+  animation: at-spin 60s linear infinite;
+}
+
+.at-draw {
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+  animation: at-draw 2.4s 0.5s ease forwards;
+}
+
+.at-card {
   transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    border-color 0.3s ease,
+    background-color 0.3s ease;
 }
 
-.js-card:hover {
-  transform: translateY(-4px);
-  border-color: #2448e8;
-  box-shadow: 0 18px 40px -24px #2448e866;
+.at-card:hover {
+  border-color: rgb(203 176 138 / 0.45);
+}
+
+.at-card .at-arrow {
+  transition: transform 0.3s ease;
+}
+
+.at-card:hover .at-arrow {
+  transform: translate(3px, -3px);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .js-rise,
-  .js-pulse,
-  .js-dash {
+  .at-rise,
+  .at-glow,
+  .at-ring {
     animation: none;
   }
-  .js-motion {
-    display: none;
+  .at-draw {
+    animation: none;
+    stroke-dashoffset: 0;
   }
-  .js-card {
+  .at-card,
+  .at-card .at-arrow {
     transition: none;
   }
-  .js-card:hover {
-    transform: none;
+}
+
+/* Page container: 1296px of content on a 1440px screen */
+.at-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1376px;
+  padding-inline: 20px;
+}
+
+@media (min-width: 640px) {
+  .at-container {
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .at-container {
+    padding-inline: 40px;
   }
 }
